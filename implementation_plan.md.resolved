@@ -1,0 +1,149 @@
+# ML Pipeline Blueprint Generator — Implementation Plan
+
+## Specification Alignment Analysis
+
+> [!IMPORTANT]
+> The user's request **scopes this system to blueprint generation only**. The PRD describes a full ML lifecycle, but the user explicitly states: *"The system does NOT run the full ML lifecycle. Instead, it generates a complete ML blueprint."*
+
+### Conflicts Resolved
+
+| Spec File | Conflict | Resolution |
+|-----------|----------|------------|
+| [prd.md](file:///e:/aeda/prd.md) | Describes training, deployment, monitoring execution | **Scoped to blueprint only** — training/deployment/monitoring are *described* in the blueprint, not executed |
+| [howtoimplement.md](file:///e:/aeda/howtoimplement.md) | References Groq API, LLM orchestration, frontend | **Simplified** — deterministic pipeline generation, no LLM dependency required |
+| [policies.md](file:///e:/aeda/policies.md) | 3-layer governance (Deterministic + LLM + RL) | **Deterministic layer is mandatory**; LLM/RL layers are advisory (blueprint annotations) |
+| [pipeline_schema-json.md](file:///e:/aeda/pipeline_schema-json.md) | Schema is minimal | **Extended** with logging, governance, and reasoning fields per other specs |
+
+---
+
+## System Architecture
+
+```
+Raw Dataset (.csv)
+      ↓
+┌─────────────────┐
+│ Data Ingestion   │  → Load, validate schema, quality checks
+└────────┬────────┘
+         ↓
+┌─────────────────┐
+│ EDA Engine       │  → Statistical analysis, correlations, outliers,
+│                  │    leakage detection, PII detection, feature hints
+└────────┬────────┘
+         ↓
+    EDA JSON (eda_schema.json)
+         ↓
+┌─────────────────┐
+│ Policy Engine    │  → Governance validation, safety rules,
+│                  │    leakage guards, complexity constraints
+└────────┬────────┘
+         ↓
+┌─────────────────┐
+│ Pipeline         │  → Feature engineering, model selection,
+│ Generator        │    evaluation, deployment, monitoring,
+│                  │    drift detection, retraining config
+└────────┬────────┘
+         ↓
+┌─────────────────┐
+│ Reasoning Engine │  → Human-readable decision explanations
+└────────┬────────┘
+         ↓
+  ┌──────┴──────┐
+  │             │
+  ▼             ▼
+pipeline_    pipeline_
+blueprint.   reasoning.
+json         md
+```
+
+---
+
+## Folder Structure
+
+```
+e:\aeda\
+├── specs/                          # Specification files (contracts)
+│   ├── eda_schema.json
+│   ├── pipeline_schema.json
+│   ├── governance_rules.json
+│   ├── monitoring_config.json
+│   ├── retraining_config.json
+│   └── logging_config.json
+├── src/
+│   ├── __init__.py
+│   ├── main.py                     # CLI entry point
+│   ├── ingestion/
+│   │   ├── __init__.py
+│   │   ├── loader.py               # Dataset loading
+│   │   ├── validator.py            # Schema + quality validation
+│   │   └── quality.py              # Data quality checks
+│   ├── eda/
+│   │   ├── __init__.py
+│   │   ├── engine.py               # Main EDA orchestrator
+│   │   ├── profiler.py             # Statistical profiling
+│   │   ├── correlations.py         # Correlation analysis
+│   │   ├── outliers.py             # Outlier detection
+│   │   ├── missing.py              # Missing data analysis
+│   │   ├── leakage.py              # Leakage risk detection
+│   │   ├── pii.py                  # PII detection
+│   │   ├── temporal.py             # Temporal analysis
+│   │   └── feature_hints.py        # Feature engineering suggestions
+│   ├── policy/
+│   │   ├── __init__.py
+│   │   ├── engine.py               # Policy engine orchestrator
+│   │   ├── safety_rules.py         # Deterministic safety rules
+│   │   ├── leakage_guard.py        # Leakage prevention
+│   │   ├── complexity_rules.py     # Model complexity constraints
+│   │   └── validator.py            # Policy validation
+│   ├── pipeline/
+│   │   ├── __init__.py
+│   │   ├── generator.py            # Pipeline blueprint generator
+│   │   ├── feature_engineering.py  # Feature engineering decisions
+│   │   ├── model_selection.py      # Model candidate selection
+│   │   ├── evaluation.py           # Evaluation strategy
+│   │   ├── deployment.py           # Deployment configuration
+│   │   ├── monitoring.py           # Monitoring configuration
+│   │   ├── drift.py                # Drift detection strategy
+│   │   ├── retraining.py           # Retraining triggers
+│   │   └── logging_config.py       # Logging/observability config
+│   ├── reasoning/
+│   │   ├── __init__.py
+│   │   └── engine.py               # Pipeline reasoning engine
+│   └── schemas/
+│       ├── __init__.py
+│       └── validator.py            # JSON schema validation
+├── output/                          # Generated outputs
+├── tests/
+│   ├── __init__.py
+│   ├── test_ingestion.py
+│   ├── test_eda.py
+│   ├── test_policy.py
+│   ├── test_pipeline.py
+│   └── test_reasoning.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Module Responsibilities
+
+| Module | Responsibility |
+|--------|---------------|
+| `ingestion/` | Load CSV/Excel, validate columns exist, check data types, detect quality issues |
+| `eda/` | Full statistical profiling, correlation matrix, outlier detection, missing analysis, leakage risk, PII scan, temporal analysis, feature hints |
+| `policy/` | Enforce governance_rules.json — block on leakage, missing target, schema mismatch; constrain model complexity; validate deployment rules |
+| `pipeline/` | Convert EDA JSON → pipeline blueprint JSON following pipeline_schema.json — includes all 12 layers |
+| `reasoning/` | Generate pipeline_reasoning.md explaining every decision |
+| `schemas/` | Validate all JSON outputs against their schemas |
+
+---
+
+## Data Flow
+
+1. **Input**: User provides CSV path + target column
+2. **Ingestion**: Load → validate schema → quality checks → produce clean DataFrame
+3. **EDA**: Analyze DataFrame → produce `eda_result.json` (follows eda_schema.json)
+4. **Policy**: Validate EDA result against governance_rules.json → block or annotate
+5. **Pipeline**: Generate `pipeline_blueprint.json` (follows pipeline_schema.json)
+6. **Reasoning**: Generate `pipeline_reasoning.md` from EDA + blueprint + policies
+7. **Output**: Write all artifacts to `output/` directory

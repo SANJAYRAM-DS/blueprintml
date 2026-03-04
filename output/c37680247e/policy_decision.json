@@ -1,0 +1,19 @@
+{
+  "policy_version": "1.0",
+  "passed": true,
+  "blocked": false,
+  "block_reasons": [],
+  "warnings": [],
+  "constraints": [
+    "PII_GUARD: Column 'PhoneService' (phone) must be excluded",
+    "COMPLEXITY: Dataset has 7043 rows (< 50000). Deep/neural models not recommended.",
+    "COMPLEXITY: Maximum tree depth capped at 12",
+    "DEPLOYMENT: Maximum inference latency = 100ms",
+    "DEPLOYMENT: Model card is required for production deployment"
+  ],
+  "blocked_features": [
+    "PhoneService"
+  ],
+  "leakage_check_passed": true,
+  "safety_rules_passed": true
+}

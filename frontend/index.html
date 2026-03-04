@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ML Pipeline Blueprint Generator</title>
+  <meta name="description" content="Production-grade ML Pipeline Blueprint Generator — Upload datasets, run EDA, generate blueprints with governance compliance."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/frontend/style.css"/>
+</head>
+<body>
+
+<!-- ── SIDEBAR ──────────────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">⬡</div>
+    <div>
+      <div class="brand-name">MLBlueprint</div>
+      <div class="brand-sub">Pipeline Generator</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-item active" data-step="1" onclick="goStep(1)">
+      <span class="nav-icon">⬆</span>
+      <span>Upload Dataset</span>
+      <span class="nav-badge" id="badge-1"></span>
+    </button>
+    <button class="nav-item" data-step="2" onclick="goStep(2)">
+      <span class="nav-icon">📊</span>
+      <span>EDA & Visualizations</span>
+      <span class="nav-badge" id="badge-2"></span>
+    </button>
+    <button class="nav-item" data-step="3" onclick="goStep(3)">
+      <span class="nav-icon">⚙</span>
+      <span>Pipeline Blueprint</span>
+      <span class="nav-badge" id="badge-3"></span>
+    </button>
+    <button class="nav-item" data-step="4" onclick="goStep(4)">
+      <span class="nav-icon">📝</span>
+      <span>Reasoning & Audit</span>
+      <span class="nav-badge" id="badge-4"></span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="job-card" id="sidebar-job" style="display:none">
+      <div class="job-label">Active Job</div>
+      <div class="job-id" id="sidebar-job-id">—</div>
+      <div class="job-status-dot" id="sidebar-status-dot"></div>
+    </div>
+    <div class="spec-badge">Governed by 6 specs</div>
+  </div>
+</aside>
+
+<!-- ── MAIN ──────────────────────────────────────────────────────────── -->
+<main class="main-content">
+
+  <!-- HEADER -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <h1 class="page-title" id="page-title">Upload Dataset</h1>
+      <div class="breadcrumb" id="breadcrumb">Step 1 of 4</div>
+    </div>
+    <div class="top-bar-right">
+      <div class="pipeline-progress" id="pipeline-progress">
+        <div class="prog-step done" id="prog-1">1</div>
+        <div class="prog-line" id="line-1"></div>
+        <div class="prog-step" id="prog-2">2</div>
+        <div class="prog-line" id="line-2"></div>
+        <div class="prog-step" id="prog-3">3</div>
+        <div class="prog-line" id="line-3"></div>
+        <div class="prog-step" id="prog-4">4</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ── STEP 1: UPLOAD ────────────────────────────────────────────── -->
+  <section class="step-panel active" id="step-1">
+    <div class="upload-hero">
+      <div class="upload-zone" id="upload-zone">
+        <div class="upload-icon">⬆</div>
+        <h2>Drop your dataset here</h2>
+        <p>Supports CSV, Excel (.xlsx), Parquet, JSON, TSV — up to 500 MB</p>
+        <label class="btn-primary upload-btn">
+          Browse File
+          <input type="file" id="file-input" accept=".csv,.xlsx,.xls,.parquet,.json,.tsv" style="display:none"/>
+        </label>
+        <div class="file-selected" id="file-selected" style="display:none">
+          <span class="file-icon">📄</span>
+          <span id="file-name-display">No file</span>
+          <button class="clear-file" onclick="clearFile()">✕</button>
+        </div>
+      </div>
+
+      <div class="upload-config">
+        <h3 class="config-title">Configuration</h3>
+
+        <div class="form-group">
+          <label class="form-label">Target Column <span class="required">*</span></label>
+          <input class="form-input" type="text" id="target-col" placeholder="e.g. churn, price, default"/>
+          <span class="form-hint">The column your model will predict</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Sample Size <span class="optional">(optional)</span></label>
+          <input class="form-input" type="number" id="sample-size" placeholder="e.g. 50000 — leave blank for full dataset" min="100"/>
+          <span class="form-hint">Useful for very large datasets</span>
+        </div>
+
+        <button class="btn-primary btn-full" id="upload-btn" onclick="uploadAndRunEDA()">
+          <span class="btn-icon">🚀</span> Upload & Run EDA
+        </button>
+
+        <div class="loading-bar" id="upload-loading" style="display:none">
+          <div class="loading-bar-inner"></div>
+          <span class="loading-label" id="upload-loading-label">Uploading & running EDA…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spec contracts -->
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-icon">📋</div>
+        <div class="spec-name">eda_schema.json</div>
+        <div class="spec-desc">EDA output contract</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🔧</div>
+        <div class="spec-name">pipeline_schema.json</div>
+        <div class="spec-desc">Blueprint contract</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🛡</div>
+        <div class="spec-name">governance_rules.json</div>
+        <div class="spec-desc">Safety constraints</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">📡</div>
+        <div class="spec-name">monitoring_spec</div>
+        <div class="spec-desc">Monitoring config</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">🔄</div>
+        <div class="spec-name">retraining_policy</div>
+        <div class="spec-desc">Retrain triggers</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-icon">📝</div>
+        <div class="spec-name">logging_spec</div>
+        <div class="spec-desc">Observability</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STEP 2: EDA DASHBOARD ─────────────────────────────────────── -->
+  <section class="step-panel" id="step-2">
+    <div class="eda-header">
+      <div class="eda-header-left">
+        <h2 class="section-title">Exploratory Data Analysis</h2>
+        <p class="section-sub" id="eda-subtitle">Dataset insights powered by automated analysis</p>
+      </div>
+      <button class="btn-secondary" onclick="downloadEDA()">⬇ Download EDA JSON</button>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="kpi-row" id="kpi-row"></div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showEdaTab('overview')">Overview</button>
+      <button class="tab-btn" onclick="showEdaTab('columns')">Columns</button>
+      <button class="tab-btn" onclick="showEdaTab('correlations')">Correlations</button>
+      <button class="tab-btn" onclick="showEdaTab('quality')">Quality & Leakage</button>
+      <button class="tab-btn" onclick="showEdaTab('hints')">Feature Hints</button>
+    </div>
+
+    <div class="tab-content active" id="tab-overview"></div>
+    <div class="tab-content" id="tab-columns"></div>
+    <div class="tab-content" id="tab-correlations"></div>
+    <div class="tab-content" id="tab-quality"></div>
+    <div class="tab-content" id="tab-hints"></div>
+
+    <div class="step-actions">
+      <button class="btn-primary btn-lg" id="gen-pipeline-btn" onclick="generatePipeline()">
+        <span class="btn-icon">⚙</span> Generate Pipeline Blueprint
+      </button>
+      <div class="loading-bar" id="pipeline-loading" style="display:none">
+        <div class="loading-bar-inner"></div>
+        <span class="loading-label">Running Policy Engine → Pipeline Generator → Reasoning Engine…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STEP 3: PIPELINE BLUEPRINT ───────────────────────────────── -->
+  <section class="step-panel" id="step-3">
+    <div class="bp-header">
+      <div>
+        <h2 class="section-title">ML Pipeline Blueprint</h2>
+        <p class="section-sub" id="bp-subtitle">Production-ready pipeline specification</p>
+      </div>
+      <div class="bp-actions">
+        <button class="btn-secondary" onclick="downloadBlueprint()">⬇ Blueprint JSON</button>
+        <button class="btn-secondary" onclick="goStep(4)">📝 View Reasoning</button>
+      </div>
+    </div>
+
+    <!-- Quality Score -->
+    <div class="quality-banner" id="quality-banner"></div>
+
+    <!-- Governance -->
+    <div class="governance-row" id="governance-row"></div>
+
+    <!-- Pipeline Layers -->
+    <h3 class="subsection-title">Pipeline Layers</h3>
+    <div class="layers-grid" id="layers-grid"></div>
+
+    <!-- Models -->
+    <h3 class="subsection-title">Model Candidates</h3>
+    <div class="models-grid" id="models-grid"></div>
+
+    <!-- Bottom cards: evaluation + monitoring + retraining -->
+    <div class="bp-bottom-grid">
+      <div class="card" id="eval-card">
+        <h4 class="card-title">📐 Evaluation Strategy</h4>
+        <div id="eval-body"></div>
+      </div>
+      <div class="card" id="monitoring-card">
+        <h4 class="card-title">📡 Monitoring Config</h4>
+        <div id="monitoring-body"></div>
+      </div>
+      <div class="card" id="retraining-card">
+        <h4 class="card-title">🔄 Retraining Policy</h4>
+        <div id="retraining-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STEP 4: REASONING ─────────────────────────────────────────── -->
+  <section class="step-panel" id="step-4">
+    <div class="reasoning-header">
+      <div>
+        <h2 class="section-title">Pipeline Reasoning & Audit Trail</h2>
+        <p class="section-sub">Human-readable explanation of every design decision</p>
+      </div>
+      <div class="bp-actions">
+        <button class="btn-secondary" onclick="downloadReasoning()">⬇ Download .md</button>
+        <button class="btn-primary" onclick="goStep(3)">← Blueprint</button>
+      </div>
+    </div>
+    <div class="reasoning-body card" id="reasoning-body">
+      <p class="empty-state">Generate a pipeline blueprint first.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="/frontend/app.js"></script>
+</body>
+</html>

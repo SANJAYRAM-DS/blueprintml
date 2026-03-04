@@ -1,0 +1,374 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "MLPipelineDesign",
+    "type": "object",
+    "required": [
+        "pipeline_id",
+        "problem_type",
+        "target_column",
+        "dataset_profile",
+        "pipeline_layers",
+        "model_candidates",
+        "evaluation_strategy",
+        "deployment",
+        "monitoring",
+        "retraining",
+        "governance",
+        "logging",
+        "pipeline_quality_score"
+    ],
+    "properties": {
+        "pipeline_id": {
+            "type": "string"
+        },
+        "problem_type": {
+            "type": "string",
+            "enum": [
+                "classification",
+                "regression",
+                "clustering"
+            ]
+        },
+        "target_column": {
+            "type": "string"
+        },
+        "dataset_profile": {
+            "type": "object",
+            "required": [
+                "rows",
+                "columns"
+            ],
+            "properties": {
+                "rows": {
+                    "type": "integer"
+                },
+                "columns": {
+                    "type": "integer"
+                },
+                "memory_mb": {
+                    "type": "number"
+                }
+            }
+        },
+        "pipeline_layers": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "layer_name",
+                    "components"
+                ],
+                "properties": {
+                    "layer_name": {
+                        "type": "string"
+                    },
+                    "purpose": {
+                        "type": "string"
+                    },
+                    "components": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "recommended_tools": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "reasoning": {
+                        "type": "string"
+                    },
+                    "confidence": {
+                        "type": "number"
+                    }
+                }
+            }
+        },
+        "model_candidates": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "model_name",
+                    "reason",
+                    "rank"
+                ],
+                "properties": {
+                    "model_name": {
+                        "type": "string"
+                    },
+                    "reason": {
+                        "type": "string"
+                    },
+                    "rank": {
+                        "type": "integer"
+                    },
+                    "hyperparameter_search": {
+                        "type": "object",
+                        "properties": {
+                            "method": {
+                                "type": "string"
+                            },
+                            "param_grid": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "evaluation_strategy": {
+            "type": "object",
+            "required": [
+                "cross_validation",
+                "primary_metric"
+            ],
+            "properties": {
+                "cross_validation": {
+                    "type": "integer"
+                },
+                "stratified": {
+                    "type": "boolean"
+                },
+                "primary_metric": {
+                    "type": "string"
+                },
+                "secondary_metrics": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "stability_check": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "deployment": {
+            "type": "object",
+            "properties": {
+                "serving_type": {
+                    "type": "string"
+                },
+                "latency_target_ms": {
+                    "type": "number"
+                },
+                "containerized": {
+                    "type": "boolean"
+                },
+                "require_model_card": {
+                    "type": "boolean"
+                },
+                "promotion_rules": {
+                    "type": "object",
+                    "properties": {
+                        "min_metric_improvement": {
+                            "type": "number"
+                        },
+                        "max_cv_variance": {
+                            "type": "number"
+                        }
+                    }
+                }
+            }
+        },
+        "monitoring": {
+            "type": "object",
+            "required": [
+                "input_drift",
+                "prediction_drift",
+                "performance"
+            ],
+            "properties": {
+                "input_drift": {
+                    "type": "object",
+                    "properties": {
+                        "method": {
+                            "type": "string"
+                        },
+                        "threshold": {
+                            "type": "number"
+                        },
+                        "features_monitored": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "prediction_drift": {
+                    "type": "object",
+                    "properties": {
+                        "method": {
+                            "type": "string"
+                        },
+                        "threshold": {
+                            "type": "number"
+                        }
+                    }
+                },
+                "performance": {
+                    "type": "object",
+                    "properties": {
+                        "metric": {
+                            "type": "string"
+                        },
+                        "drop_threshold": {
+                            "type": "number"
+                        }
+                    }
+                },
+                "frequency": {
+                    "type": "string"
+                }
+            }
+        },
+        "retraining": {
+            "type": "object",
+            "required": [
+                "triggers",
+                "retrain_mode"
+            ],
+            "properties": {
+                "triggers": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "type": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "type": "string"
+                            },
+                            "threshold": {
+                                "type": "number"
+                            }
+                        }
+                    }
+                },
+                "retrain_mode": {
+                    "type": "string",
+                    "enum": [
+                        "manual",
+                        "guided",
+                        "auto"
+                    ]
+                },
+                "approval_required": {
+                    "type": "boolean"
+                },
+                "schedule_days": {
+                    "type": "integer"
+                }
+            }
+        },
+        "governance": {
+            "type": "object",
+            "properties": {
+                "policy_version": {
+                    "type": "string"
+                },
+                "leakage_check_passed": {
+                    "type": "boolean"
+                },
+                "safety_rules_passed": {
+                    "type": "boolean"
+                },
+                "blocked_features": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "constraints_applied": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "logging": {
+            "type": "object",
+            "properties": {
+                "pipeline_logs": {
+                    "type": "object",
+                    "properties": {
+                        "pipeline_id": {
+                            "type": "string"
+                        },
+                        "dataset_hash": {
+                            "type": "string"
+                        },
+                        "eda_version": {
+                            "type": "string"
+                        },
+                        "pipeline_version": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "training_logs": {
+                    "type": "object",
+                    "properties": {
+                        "fields": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "deployment_logs": {
+                    "type": "object",
+                    "properties": {
+                        "fields": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "monitoring_logs": {
+                    "type": "object",
+                    "properties": {
+                        "fields": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "pipeline_quality_score": {
+            "type": "object",
+            "properties": {
+                "overall": {
+                    "type": "number"
+                },
+                "data_validation": {
+                    "type": "number"
+                },
+                "feature_engineering": {
+                    "type": "number"
+                },
+                "model_selection": {
+                    "type": "number"
+                },
+                "monitoring_design": {
+                    "type": "number"
+                },
+                "governance_compliance": {
+                    "type": "number"
+                }
+            }
+        }
+    }
+}

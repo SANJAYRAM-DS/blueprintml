@@ -1,0 +1,32 @@
+{
+    "monitoring_layers": {
+        "input_drift": {
+            "method": "PSI",
+            "threshold": 0.2,
+            "features_monitored": [
+                "numeric_features",
+                "categorical_features",
+                "missing_ratios"
+            ]
+        },
+        "prediction_drift": {
+            "method": "KS",
+            "threshold": 0.05,
+            "checks": [
+                "prediction_probability_distribution",
+                "class_balance_shift"
+            ]
+        },
+        "performance": {
+            "metric": "recall",
+            "drop_threshold": 0.1,
+            "alert_on_schema_change": true
+        }
+    },
+    "monitoring_frequency": "daily",
+    "drift_interpretation": {
+        "psi_stable": 0.1,
+        "psi_moderate": 0.2,
+        "psi_severe": 0.2
+    }
+}

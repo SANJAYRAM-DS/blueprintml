@@ -1,0 +1,25 @@
+{
+    "triggers": [
+        {
+            "type": "drift",
+            "psi_threshold": 0.25
+        },
+        {
+            "type": "performance_drop",
+            "metric": "recall",
+            "drop_threshold": 0.1
+        },
+        {
+            "type": "new_data_volume",
+            "rows": 5000
+        }
+    ],
+    "retrain_mode": "guided",
+    "approval_required": true,
+    "schedule_days": 30,
+    "modes": {
+        "manual": "human triggered",
+        "guided": "human approval required",
+        "auto": "automatic retraining"
+    }
+}

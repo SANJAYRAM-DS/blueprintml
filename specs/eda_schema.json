@@ -1,0 +1,429 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "AutoEDAResult",
+    "version": "v1",
+    "type": "object",
+    "required": [
+        "dataset_profile",
+        "target_profile",
+        "columns",
+        "global_statistics",
+        "correlations",
+        "outliers",
+        "missing_analysis",
+        "data_quality_flags",
+        "leakage_risk",
+        "pii_detection",
+        "temporal_analysis",
+        "eda_visual_candidates",
+        "feature_hints",
+        "system_warnings"
+    ],
+    "properties": {
+        "dataset_profile": {
+            "type": "object",
+            "required": [
+                "dataset_id",
+                "rows",
+                "columns",
+                "memory_mb",
+                "file_format",
+                "ingestion_time",
+                "sampling_applied"
+            ],
+            "properties": {
+                "dataset_id": {
+                    "type": "string"
+                },
+                "rows": {
+                    "type": "integer"
+                },
+                "columns": {
+                    "type": "integer"
+                },
+                "memory_mb": {
+                    "type": "number"
+                },
+                "file_format": {
+                    "type": "string"
+                },
+                "ingestion_time": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "sampling_applied": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "target_profile": {
+            "type": "object",
+            "required": [
+                "target_column",
+                "task_type"
+            ],
+            "properties": {
+                "target_column": {
+                    "type": "string"
+                },
+                "task_type": {
+                    "type": "string",
+                    "enum": [
+                        "classification",
+                        "regression",
+                        "clustering"
+                    ]
+                },
+                "class_distribution": {
+                    "type": "object"
+                },
+                "class_ratio": {
+                    "type": "number"
+                },
+                "imbalance_severity": {
+                    "type": "string",
+                    "enum": [
+                        "none",
+                        "mild",
+                        "moderate",
+                        "severe"
+                    ]
+                }
+            }
+        },
+        "columns": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "data_type",
+                    "semantic_type",
+                    "missing_ratio"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "data_type": {
+                        "type": "string"
+                    },
+                    "semantic_type": {
+                        "type": "string",
+                        "enum": [
+                            "numeric",
+                            "categorical",
+                            "datetime",
+                            "text",
+                            "identifier"
+                        ]
+                    },
+                    "missing_ratio": {
+                        "type": "number"
+                    },
+                    "unique_ratio": {
+                        "type": "number"
+                    },
+                    "unique_count": {
+                        "type": "integer"
+                    },
+                    "summary": {
+                        "type": "object",
+                        "properties": {
+                            "mean": {
+                                "type": "number"
+                            },
+                            "median": {
+                                "type": "number"
+                            },
+                            "std": {
+                                "type": "number"
+                            },
+                            "min": {
+                                "type": "number"
+                            },
+                            "max": {
+                                "type": "number"
+                            },
+                            "skewness": {
+                                "type": "number"
+                            },
+                            "kurtosis": {
+                                "type": "number"
+                            }
+                        }
+                    },
+                    "outlier_ratio": {
+                        "type": "number"
+                    },
+                    "cardinality_level": {
+                        "type": "string",
+                        "enum": [
+                            "low",
+                            "medium",
+                            "high"
+                        ]
+                    },
+                    "top_categories": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "value": {
+                                    "type": "string"
+                                },
+                                "count": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
+                    },
+                    "suggested_transformations": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "suggested_encoding": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "global_statistics": {
+            "type": "object",
+            "required": [
+                "numeric_columns",
+                "categorical_columns",
+                "total_missing_ratio"
+            ],
+            "properties": {
+                "numeric_columns": {
+                    "type": "integer"
+                },
+                "categorical_columns": {
+                    "type": "integer"
+                },
+                "datetime_columns": {
+                    "type": "integer"
+                },
+                "text_columns": {
+                    "type": "integer"
+                },
+                "total_missing_ratio": {
+                    "type": "number"
+                },
+                "duplicate_rows_ratio": {
+                    "type": "number"
+                }
+            }
+        },
+        "correlations": {
+            "type": "object",
+            "properties": {
+                "method": {
+                    "type": "string"
+                },
+                "high_correlations": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "feature_1": {
+                                "type": "string"
+                            },
+                            "feature_2": {
+                                "type": "string"
+                            },
+                            "correlation": {
+                                "type": "number"
+                            }
+                        }
+                    }
+                },
+                "feature_target_correlations": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "feature": {
+                                "type": "string"
+                            },
+                            "correlation": {
+                                "type": "number"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "outliers": {
+            "type": "object",
+            "properties": {
+                "method": {
+                    "type": "string"
+                },
+                "features": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "feature": {
+                                "type": "string"
+                            },
+                            "outlier_ratio": {
+                                "type": "number"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "missing_analysis": {
+            "type": "object",
+            "properties": {
+                "missing_columns": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "column": {
+                                "type": "string"
+                            },
+                            "missing_ratio": {
+                                "type": "number"
+                            },
+                            "recommended_strategy": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "co_missing_patterns": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "columns": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "co_missing_ratio": {
+                                "type": "number"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "data_quality_flags": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "leakage_risk": {
+            "type": "object",
+            "properties": {
+                "risk_score": {
+                    "type": "number"
+                },
+                "suspected_features": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "feature": {
+                                "type": "string"
+                            },
+                            "reason": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "pii_detection": {
+            "type": "object",
+            "properties": {
+                "detected_columns": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "column": {
+                                "type": "string"
+                            },
+                            "type": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "temporal_analysis": {
+            "type": "object",
+            "properties": {
+                "time_column_detected": {
+                    "type": "boolean"
+                },
+                "time_column": {
+                    "type": "string"
+                },
+                "seasonality_detected": {
+                    "type": "boolean"
+                },
+                "recommended_split": {
+                    "type": "string"
+                }
+            }
+        },
+        "eda_visual_candidates": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "chart_type": {
+                        "type": "string"
+                    },
+                    "column": {
+                        "type": "string"
+                    },
+                    "reason": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "feature_hints": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "suggested_feature": {
+                        "type": "string"
+                    },
+                    "formula": {
+                        "type": "string"
+                    },
+                    "method": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "system_warnings": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    }
+}

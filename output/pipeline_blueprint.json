@@ -1,0 +1,525 @@
+{
+  "pipeline_id": "pipeline_d3e53db9",
+  "problem_type": "classification",
+  "target_column": "churn",
+  "dataset_profile": {
+    "rows": 5000,
+    "columns": 16,
+    "memory_mb": 3.19
+  },
+  "pipeline_layers": [
+    {
+      "layer_name": "data_ingestion",
+      "purpose": "Load raw dataset into the pipeline",
+      "components": [
+        "file_loader",
+        "schema_inference",
+        "format_detection"
+      ],
+      "recommended_tools": [
+        "pandas",
+        "duckdb",
+        "polars"
+      ],
+      "reasoning": "Dataset is structured tabular data requiring standard ingestion.",
+      "confidence": 0.98
+    },
+    {
+      "layer_name": "schema_validation",
+      "purpose": "Validate data structure and column presence",
+      "components": [
+        "column_presence_check",
+        "datatype_validation",
+        "target_column_check"
+      ],
+      "recommended_tools": [
+        "great_expectations",
+        "pandera"
+      ],
+      "reasoning": "Schema validation prevents corrupted datasets from entering the pipeline.",
+      "confidence": 0.99
+    },
+    {
+      "layer_name": "data_quality_checks",
+      "purpose": "Detect data quality issues before processing",
+      "components": [
+        "missing_ratio_check",
+        "duplicate_detection",
+        "constant_column_detection",
+        "value_range_validation"
+      ],
+      "recommended_tools": [
+        "pandas",
+        "great_expectations"
+      ],
+      "reasoning": "Quality checks are non-negotiable per governance rules.",
+      "confidence": 0.97
+    },
+    {
+      "layer_name": "data_leakage_detection",
+      "purpose": "Prevent target leakage in features",
+      "components": [
+        "target_correlation_check",
+        "temporal_leakage_check",
+        "id_column_detection"
+      ],
+      "recommended_tools": [
+        "custom_leakage_detector",
+        "pandas"
+      ],
+      "reasoning": "Leakage detection is a non-negotiable safety rule. This prevents models from cheating.",
+      "confidence": 0.99
+    },
+    {
+      "layer_name": "feature_store",
+      "purpose": "Store reusable engineered features",
+      "components": [
+        "feature_registry",
+        "feature_versioning"
+      ],
+      "recommended_tools": [
+        "feast",
+        "parquet"
+      ],
+      "reasoning": "Feature store enables feature reuse and reproducibility.",
+      "confidence": 0.85
+    },
+    {
+      "layer_name": "dataset_splitting",
+      "purpose": "Split dataset into train/validation/test sets",
+      "components": [
+        "time_series_split",
+        "holdout_validation"
+      ],
+      "recommended_tools": [
+        "sklearn.model_selection"
+      ],
+      "reasoning": "Using time_series_split split strategy based on data characteristics.",
+      "confidence": 0.95
+    },
+    {
+      "layer_name": "missing_value_handling",
+      "purpose": "Handle missing values using appropriate strategies",
+      "components": [
+        "median_imputation",
+        "mean_imputation"
+      ],
+      "recommended_tools": [
+        "sklearn.impute.SimpleImputer",
+        "pandas"
+      ],
+      "reasoning": "Missing value strategies: monthly_charges (2.8% missing \u2192 mean_imputation); total_charges (2.1% missing \u2192 median_imputation); tenure (1.1% missing \u2192 mean_imputation)",
+      "confidence": 0.95
+    },
+    {
+      "layer_name": "feature_encoding",
+      "purpose": "Encode categorical features for model consumption",
+      "components": [
+        "one_hot_encoding"
+      ],
+      "recommended_tools": [
+        "sklearn.preprocessing.OneHotEncoder",
+        "sklearn.preprocessing.LabelEncoder",
+        "category_encoders"
+      ],
+      "reasoning": "Encoding decisions: contract_type (low cardinality \u2192 one_hot_encoding); internet_service (low cardinality \u2192 one_hot_encoding); payment_method (low cardinality \u2192 one_hot_encoding); online_security (low cardinality \u2192 one_hot_encoding); tech_support (low cardinality \u2192 one_hot_encoding); gender (low cardinality \u2192 one_hot_encoding); senior_citizen (low cardinality \u2192 one_hot_encoding); partner (low cardinality \u2192 one_hot_encoding)",
+      "confidence": 0.9
+    },
+    {
+      "layer_name": "feature_scaling",
+      "purpose": "Scale numeric features for model stability",
+      "components": [
+        "clip_outliers",
+        "log_transform",
+        "standard_scaler",
+        "winsorize"
+      ],
+      "recommended_tools": [
+        "sklearn.preprocessing.StandardScaler",
+        "sklearn.preprocessing.RobustScaler"
+      ],
+      "reasoning": "Highly skewed features (total_charges) \u2192 log_transform; Normal features \u2192 standard_scaler",
+      "confidence": 0.92
+    },
+    {
+      "layer_name": "outlier_treatment",
+      "purpose": "Handle outliers to reduce noise",
+      "components": [
+        "winsorize_total_charges",
+        "clip_monthly_charges"
+      ],
+      "recommended_tools": [
+        "scipy.stats",
+        "numpy"
+      ],
+      "reasoning": "Outliers detected in numeric features via IQR method. Applying appropriate treatment to reduce noise.",
+      "confidence": 0.85
+    },
+    {
+      "layer_name": "imbalance_handling",
+      "purpose": "Handle class imbalance for fair model training",
+      "components": [
+        "stratified_sampling"
+      ],
+      "recommended_tools": [
+        "imblearn.over_sampling.SMOTE",
+        "sklearn"
+      ],
+      "reasoning": "Mild class imbalance detected (minority ratio: 32.2%). Stratified sampling sufficient.",
+      "confidence": 0.88
+    },
+    {
+      "layer_name": "model_training",
+      "purpose": "Train candidate models from selection",
+      "components": [
+        "model_instantiation",
+        "hyperparameter_tuning",
+        "cross_validation_training",
+        "experiment_tracking"
+      ],
+      "recommended_tools": [
+        "sklearn",
+        "xgboost",
+        "lightgbm",
+        "mlflow"
+      ],
+      "reasoning": "Multiple models trained and compared per pipeline spec.",
+      "confidence": 0.92
+    },
+    {
+      "layer_name": "model_evaluation",
+      "purpose": "Evaluate model performance and stability",
+      "components": [
+        "metric_computation",
+        "cross_validation_scores",
+        "stability_check",
+        "overfitting_detection"
+      ],
+      "recommended_tools": [
+        "sklearn.metrics",
+        "mlflow"
+      ],
+      "reasoning": "Comprehensive evaluation ensures model reliability.",
+      "confidence": 0.95
+    },
+    {
+      "layer_name": "model_registry",
+      "purpose": "Track and version trained models",
+      "components": [
+        "model_versioning",
+        "model_card_generation",
+        "artifact_storage"
+      ],
+      "recommended_tools": [
+        "mlflow",
+        "dvc"
+      ],
+      "reasoning": "Model registry provides versioning and audit trail.",
+      "confidence": 0.9
+    },
+    {
+      "layer_name": "deployment",
+      "purpose": "Serve model predictions in production",
+      "components": [
+        "model_serving",
+        "api_endpoint",
+        "containerization",
+        "promotion_gate"
+      ],
+      "recommended_tools": [
+        "fastapi",
+        "docker",
+        "kubernetes"
+      ],
+      "reasoning": "Containerized deployment with governance promotion gates.",
+      "confidence": 0.88
+    },
+    {
+      "layer_name": "monitoring_and_retraining",
+      "purpose": "Monitor production performance and trigger retraining",
+      "components": [
+        "input_drift_detection",
+        "prediction_drift_detection",
+        "performance_monitoring",
+        "retraining_trigger",
+        "alerting"
+      ],
+      "recommended_tools": [
+        "evidently",
+        "prometheus",
+        "grafana"
+      ],
+      "reasoning": "Continuous monitoring prevents silent model failure.",
+      "confidence": 0.9
+    }
+  ],
+  "model_candidates": [
+    {
+      "model_name": "logistic_regression",
+      "reason": "Strong interpretable baseline for classification. Works well with linear relationships.",
+      "rank": 1,
+      "hyperparameter_search": {
+        "method": "grid_search",
+        "param_grid": {
+          "C": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "penalty": [
+            "l1",
+            "l2"
+          ],
+          "solver": [
+            "liblinear",
+            "saga"
+          ]
+        }
+      }
+    },
+    {
+      "model_name": "random_forest",
+      "reason": "Handles nonlinear relationships and mixed feature types well. Effective with categorical-heavy datasets.",
+      "rank": 2,
+      "hyperparameter_search": {
+        "method": "random_search",
+        "param_grid": {
+          "n_estimators": [
+            100,
+            200,
+            500
+          ],
+          "max_depth": [
+            6,
+            8,
+            10
+          ],
+          "min_samples_split": [
+            2,
+            5,
+            10
+          ],
+          "min_samples_leaf": [
+            1,
+            2,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "model_name": "xgboost",
+      "reason": "State-of-the-art for tabular data. Handles imbalance and nonlinearity effectively.",
+      "rank": 3,
+      "hyperparameter_search": {
+        "method": "random_search",
+        "param_grid": {
+          "n_estimators": [
+            100,
+            200,
+            500
+          ],
+          "max_depth": [
+            4,
+            6,
+            8
+          ],
+          "learning_rate": [
+            0.01,
+            0.05,
+            0.1
+          ],
+          "subsample": [
+            0.7,
+            0.8,
+            0.9
+          ],
+          "colsample_bytree": [
+            0.7,
+            0.8,
+            0.9
+          ]
+        }
+      }
+    },
+    {
+      "model_name": "lightgbm",
+      "reason": "Fast gradient boosting with native categorical support. Efficient for medium-to-large datasets.",
+      "rank": 4,
+      "hyperparameter_search": {
+        "method": "random_search",
+        "param_grid": {
+          "n_estimators": [
+            100,
+            200,
+            500
+          ],
+          "max_depth": [
+            4,
+            6,
+            8
+          ],
+          "learning_rate": [
+            0.01,
+            0.05,
+            0.1
+          ],
+          "num_leaves": [
+            31,
+            50,
+            100
+          ],
+          "subsample": [
+            0.7,
+            0.8,
+            0.9
+          ]
+        }
+      }
+    },
+    {
+      "model_name": "svm",
+      "reason": "Effective for small-to-medium datasets with clear margins.",
+      "rank": 5,
+      "hyperparameter_search": {
+        "method": "grid_search",
+        "param_grid": {
+          "C": [
+            0.1,
+            1.0,
+            10.0
+          ],
+          "kernel": [
+            "rbf",
+            "linear"
+          ],
+          "gamma": [
+            "scale",
+            "auto"
+          ]
+        }
+      }
+    }
+  ],
+  "evaluation_strategy": {
+    "cross_validation": 10,
+    "stratified": false,
+    "primary_metric": "recall",
+    "secondary_metrics": [
+      "f1_score",
+      "precision",
+      "auc_roc",
+      "accuracy"
+    ],
+    "stability_check": true
+  },
+  "deployment": {
+    "serving_type": "realtime_api",
+    "latency_target_ms": 100,
+    "containerized": true,
+    "require_model_card": true,
+    "promotion_rules": {
+      "min_metric_improvement": 0.02,
+      "max_cv_variance": 0.05
+    }
+  },
+  "monitoring": {
+    "input_drift": {
+      "method": "PSI",
+      "threshold": 0.2,
+      "features_monitored": [
+        "tenure",
+        "monthly_charges",
+        "total_charges"
+      ]
+    },
+    "prediction_drift": {
+      "method": "KS",
+      "threshold": 0.05
+    },
+    "performance": {
+      "metric": "recall",
+      "drop_threshold": 0.1
+    },
+    "frequency": "daily"
+  },
+  "retraining": {
+    "triggers": [
+      {
+        "type": "drift",
+        "condition": "PSI > 0.2",
+        "threshold": 0.2
+      },
+      {
+        "type": "performance_drop",
+        "condition": "recall drops > 10%",
+        "threshold": 0.1
+      },
+      {
+        "type": "new_data_volume",
+        "condition": "New rows > 5000",
+        "threshold": 5000
+      }
+    ],
+    "retrain_mode": "guided",
+    "approval_required": true,
+    "schedule_days": 30
+  },
+  "governance": {
+    "policy_version": "1.0",
+    "leakage_check_passed": true,
+    "safety_rules_passed": true,
+    "blocked_features": [
+      "customer_email",
+      "customer_id"
+    ],
+    "constraints_applied": [
+      "PII_GUARD: Column 'customer_email' (email) must be excluded",
+      "ID_GUARD: Column 'customer_id' is an identifier \u2014 excluded from features",
+      "COMPLEXITY: Dataset has 5000 rows (< 50000). Deep/neural models not recommended.",
+      "COMPLEXITY: Maximum tree depth capped at 12",
+      "DEPLOYMENT: Maximum inference latency = 100ms",
+      "DEPLOYMENT: Model card is required for production deployment"
+    ]
+  },
+  "logging": {
+    "pipeline_logs": {
+      "pipeline_id": "pipeline_d3e53db9",
+      "dataset_hash": "ds_churn_dataset",
+      "eda_version": "v1",
+      "pipeline_version": "v1"
+    },
+    "training_logs": {
+      "fields": [
+        "model_type",
+        "hyperparameters",
+        "training_time",
+        "metrics"
+      ]
+    },
+    "deployment_logs": {
+      "fields": [
+        "model_version",
+        "deployment_time",
+        "endpoint",
+        "latency"
+      ]
+    },
+    "monitoring_logs": {
+      "fields": [
+        "drift_events",
+        "performance_alerts",
+        "data_anomalies"
+      ]
+    }
+  },
+  "pipeline_quality_score": {
+    "overall": 1.0,
+    "data_validation": 1.0,
+    "feature_engineering": 1.0,
+    "model_selection": 1.0,
+    "monitoring_design": 1.0,
+    "governance_compliance": 1.0
+  }
+}

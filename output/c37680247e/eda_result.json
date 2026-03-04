@@ -1,0 +1,764 @@
+{
+  "dataset_profile": {
+    "dataset_id": "ds_c37680247e",
+    "rows": 7043,
+    "columns": 21,
+    "memory_mb": 6.82,
+    "file_format": "csv",
+    "ingestion_time": "2026-03-04T05:37:26.332047+00:00",
+    "sampling_applied": false
+  },
+  "target_profile": {
+    "target_column": "Churn",
+    "task_type": "classification",
+    "class_distribution": {
+      "No": 5174,
+      "Yes": 1869
+    },
+    "class_ratio": 0.2654,
+    "imbalance_severity": "mild"
+  },
+  "columns": [
+    {
+      "name": "customerID",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 1.0,
+      "unique_count": 7043,
+      "cardinality_level": "high",
+      "top_categories": [
+        {
+          "value": "7590-VHVEG",
+          "count": 1
+        },
+        {
+          "value": "3791-LGQCY",
+          "count": 1
+        },
+        {
+          "value": "6008-NAIXK",
+          "count": 1
+        },
+        {
+          "value": "5956-YHHRX",
+          "count": 1
+        },
+        {
+          "value": "5365-LLFYV",
+          "count": 1
+        },
+        {
+          "value": "5855-EIBDE",
+          "count": 1
+        },
+        {
+          "value": "8166-ZZTFS",
+          "count": 1
+        },
+        {
+          "value": "0129-KPTWJ",
+          "count": 1
+        },
+        {
+          "value": "9128-CPXKI",
+          "count": 1
+        },
+        {
+          "value": "9509-MPYOD",
+          "count": 1
+        }
+      ],
+      "suggested_encoding": [
+        "target_encoding",
+        "frequency_encoding"
+      ]
+    },
+    {
+      "name": "gender",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0003,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "Male",
+          "count": 3555
+        },
+        {
+          "value": "Female",
+          "count": 3488
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "SeniorCitizen",
+      "data_type": "int",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0003,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "0",
+          "count": 5901
+        },
+        {
+          "value": "1",
+          "count": 1142
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "Partner",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0003,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 3641
+        },
+        {
+          "value": "Yes",
+          "count": 3402
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "Dependents",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0003,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 4933
+        },
+        {
+          "value": "Yes",
+          "count": 2110
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "tenure",
+      "data_type": "int",
+      "semantic_type": "numeric",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0104,
+      "unique_count": 73,
+      "summary": {
+        "mean": 32.3711,
+        "median": 29.0,
+        "std": 24.5595,
+        "min": 0.0,
+        "max": 72.0,
+        "skewness": 0.2395,
+        "kurtosis": -1.3874
+      },
+      "outlier_ratio": 0.0,
+      "suggested_transformations": [
+        "standard_scaler"
+      ]
+    },
+    {
+      "name": "PhoneService",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0003,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "Yes",
+          "count": 6361
+        },
+        {
+          "value": "No",
+          "count": 682
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "MultipleLines",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 3390
+        },
+        {
+          "value": "Yes",
+          "count": 2971
+        },
+        {
+          "value": "No phone service",
+          "count": 682
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "InternetService",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "Fiber optic",
+          "count": 3096
+        },
+        {
+          "value": "DSL",
+          "count": 2421
+        },
+        {
+          "value": "No",
+          "count": 1526
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "OnlineSecurity",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 3498
+        },
+        {
+          "value": "Yes",
+          "count": 2019
+        },
+        {
+          "value": "No internet service",
+          "count": 1526
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "OnlineBackup",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 3088
+        },
+        {
+          "value": "Yes",
+          "count": 2429
+        },
+        {
+          "value": "No internet service",
+          "count": 1526
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "DeviceProtection",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 3095
+        },
+        {
+          "value": "Yes",
+          "count": 2422
+        },
+        {
+          "value": "No internet service",
+          "count": 1526
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "TechSupport",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 3473
+        },
+        {
+          "value": "Yes",
+          "count": 2044
+        },
+        {
+          "value": "No internet service",
+          "count": 1526
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "StreamingTV",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 2810
+        },
+        {
+          "value": "Yes",
+          "count": 2707
+        },
+        {
+          "value": "No internet service",
+          "count": 1526
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "StreamingMovies",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 2785
+        },
+        {
+          "value": "Yes",
+          "count": 2732
+        },
+        {
+          "value": "No internet service",
+          "count": 1526
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "Contract",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "Month-to-month",
+          "count": 3875
+        },
+        {
+          "value": "Two year",
+          "count": 1695
+        },
+        {
+          "value": "One year",
+          "count": 1473
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "PaperlessBilling",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0003,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "Yes",
+          "count": 4171
+        },
+        {
+          "value": "No",
+          "count": 2872
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "PaymentMethod",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0006,
+      "unique_count": 4,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "Electronic check",
+          "count": 2365
+        },
+        {
+          "value": "Mailed check",
+          "count": 1612
+        },
+        {
+          "value": "Bank transfer (automatic)",
+          "count": 1544
+        },
+        {
+          "value": "Credit card (automatic)",
+          "count": 1522
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "MonthlyCharges",
+      "data_type": "float",
+      "semantic_type": "numeric",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.225,
+      "unique_count": 1585,
+      "summary": {
+        "mean": 64.7617,
+        "median": 70.35,
+        "std": 30.09,
+        "min": 18.25,
+        "max": 118.75,
+        "skewness": -0.2205,
+        "kurtosis": -1.2573
+      },
+      "outlier_ratio": 0.0,
+      "suggested_transformations": [
+        "standard_scaler"
+      ]
+    },
+    {
+      "name": "TotalCharges",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.9273,
+      "unique_count": 6531,
+      "cardinality_level": "high",
+      "top_categories": [
+        {
+          "value": " ",
+          "count": 11
+        },
+        {
+          "value": "20.2",
+          "count": 11
+        },
+        {
+          "value": "19.75",
+          "count": 9
+        },
+        {
+          "value": "20.05",
+          "count": 8
+        },
+        {
+          "value": "19.9",
+          "count": 8
+        },
+        {
+          "value": "19.65",
+          "count": 8
+        },
+        {
+          "value": "45.3",
+          "count": 7
+        },
+        {
+          "value": "19.55",
+          "count": 7
+        },
+        {
+          "value": "20.15",
+          "count": 6
+        },
+        {
+          "value": "20.25",
+          "count": 6
+        }
+      ],
+      "suggested_encoding": [
+        "target_encoding",
+        "frequency_encoding"
+      ]
+    },
+    {
+      "name": "Churn",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0003,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 5174
+        },
+        {
+          "value": "Yes",
+          "count": 1869
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    }
+  ],
+  "global_statistics": {
+    "numeric_columns": 2,
+    "categorical_columns": 19,
+    "datetime_columns": 0,
+    "text_columns": 0,
+    "total_missing_ratio": 0.0,
+    "duplicate_rows_ratio": 0.0
+  },
+  "correlations": {
+    "method": "pearson",
+    "high_correlations": [],
+    "feature_target_correlations": []
+  },
+  "outliers": {
+    "method": "iqr",
+    "features": []
+  },
+  "missing_analysis": {
+    "missing_columns": [],
+    "co_missing_patterns": []
+  },
+  "data_quality_flags": [
+    "high_cardinality_feature_detected",
+    "high_cardinality_customerID",
+    "high_cardinality_TotalCharges"
+  ],
+  "leakage_risk": {
+    "risk_score": 0.0,
+    "suspected_features": []
+  },
+  "pii_detection": {
+    "detected_columns": [
+      {
+        "column": "PhoneService",
+        "type": "phone"
+      }
+    ]
+  },
+  "temporal_analysis": {
+    "time_column_detected": false,
+    "time_column": null,
+    "seasonality_detected": false,
+    "recommended_split": "stratified_random"
+  },
+  "eda_visual_candidates": [
+    {
+      "chart_type": "bar_chart",
+      "column": "customerID",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "gender",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "SeniorCitizen",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "Partner",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "Dependents",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "histogram",
+      "column": "tenure",
+      "reason": "numeric_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "PhoneService",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "MultipleLines",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "InternetService",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "OnlineSecurity",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "OnlineBackup",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "DeviceProtection",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "TechSupport",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "StreamingTV",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "StreamingMovies",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "Contract",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "PaperlessBilling",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "PaymentMethod",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "histogram",
+      "column": "MonthlyCharges",
+      "reason": "numeric_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "TotalCharges",
+      "reason": "categorical_distribution"
+    }
+  ],
+  "feature_hints": [
+    {
+      "suggested_feature": "tenure_per_MonthlyCharges",
+      "formula": "tenure / MonthlyCharges",
+      "method": "ratio"
+    },
+    {
+      "suggested_feature": "customerID_x_gender",
+      "formula": "concat(customerID, gender)",
+      "method": "interaction"
+    },
+    {
+      "suggested_feature": "customerID_x_SeniorCitizen",
+      "formula": "concat(customerID, SeniorCitizen)",
+      "method": "interaction"
+    },
+    {
+      "suggested_feature": "gender_x_SeniorCitizen",
+      "formula": "concat(gender, SeniorCitizen)",
+      "method": "interaction"
+    }
+  ],
+  "system_warnings": [
+    "high_cardinality_feature_detected"
+  ]
+}

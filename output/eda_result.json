@@ -1,0 +1,643 @@
+{
+  "dataset_profile": {
+    "dataset_id": "ds_churn_dataset",
+    "rows": 5000,
+    "columns": 16,
+    "memory_mb": 3.19,
+    "file_format": "csv",
+    "ingestion_time": "2026-03-04T05:14:50.856554+00:00",
+    "sampling_applied": false
+  },
+  "target_profile": {
+    "target_column": "churn",
+    "task_type": "classification",
+    "class_distribution": {
+      "0": 3392,
+      "1": 1608
+    },
+    "class_ratio": 0.3216,
+    "imbalance_severity": "mild"
+  },
+  "columns": [
+    {
+      "name": "customer_id",
+      "data_type": "string",
+      "semantic_type": "identifier",
+      "missing_ratio": 0.0,
+      "unique_ratio": 1.0,
+      "unique_count": 5000,
+      "suggested_transformations": [
+        "drop"
+      ]
+    },
+    {
+      "name": "tenure",
+      "data_type": "float",
+      "semantic_type": "numeric",
+      "missing_ratio": 0.0112,
+      "unique_ratio": 0.0144,
+      "unique_count": 72,
+      "summary": {
+        "mean": 22.2031,
+        "median": 16.0,
+        "std": 20.0447,
+        "min": 1.0,
+        "max": 72.0,
+        "skewness": 1.0763,
+        "kurtosis": 0.2522
+      },
+      "outlier_ratio": 0.0,
+      "suggested_transformations": [
+        "standard_scaler"
+      ]
+    },
+    {
+      "name": "monthly_charges",
+      "data_type": "float",
+      "semantic_type": "numeric",
+      "missing_ratio": 0.0282,
+      "unique_ratio": 0.9654,
+      "unique_count": 4827,
+      "summary": {
+        "mean": 61.4048,
+        "median": 54.0213,
+        "std": 32.579,
+        "min": 10.0,
+        "max": 200.0,
+        "skewness": 1.4771,
+        "kurtosis": 2.9138
+      },
+      "outlier_ratio": 0.0375,
+      "suggested_transformations": [
+        "standard_scaler",
+        "clip_outliers"
+      ]
+    },
+    {
+      "name": "total_charges",
+      "data_type": "float",
+      "semantic_type": "numeric",
+      "missing_ratio": 0.0212,
+      "unique_ratio": 0.9788,
+      "unique_count": 4894,
+      "summary": {
+        "mean": 1347.8631,
+        "median": 824.6533,
+        "std": 1542.9515,
+        "min": 12.0395,
+        "max": 14460.9863,
+        "skewness": 2.4541,
+        "kurtosis": 9.2183
+      },
+      "outlier_ratio": 0.0603,
+      "suggested_transformations": [
+        "log_transform",
+        "standard_scaler",
+        "winsorize"
+      ]
+    },
+    {
+      "name": "contract_type",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0006,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "Month-to-month",
+          "count": 2532
+        },
+        {
+          "value": "Two year",
+          "count": 1304
+        },
+        {
+          "value": "One year",
+          "count": 1164
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "internet_service",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0006,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "Fiber optic",
+          "count": 2326
+        },
+        {
+          "value": "DSL",
+          "count": 1663
+        },
+        {
+          "value": "No",
+          "count": 1011
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "payment_method",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0008,
+      "unique_count": 4,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "Electronic check",
+          "count": 1696
+        },
+        {
+          "value": "Bank transfer",
+          "count": 1295
+        },
+        {
+          "value": "Mailed check",
+          "count": 1016
+        },
+        {
+          "value": "Credit card",
+          "count": 993
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "online_security",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0006,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 2499
+        },
+        {
+          "value": "Yes",
+          "count": 1538
+        },
+        {
+          "value": "No internet service",
+          "count": 963
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "tech_support",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0006,
+      "unique_count": 3,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 2482
+        },
+        {
+          "value": "Yes",
+          "count": 1516
+        },
+        {
+          "value": "No internet service",
+          "count": 1002
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "gender",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "Female",
+          "count": 2546
+        },
+        {
+          "value": "Male",
+          "count": 2454
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "senior_citizen",
+      "data_type": "int",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "0",
+          "count": 4174
+        },
+        {
+          "value": "1",
+          "count": 826
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "partner",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 2551
+        },
+        {
+          "value": "Yes",
+          "count": 2449
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "dependents",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "No",
+          "count": 3527
+        },
+        {
+          "value": "Yes",
+          "count": 1473
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    },
+    {
+      "name": "customer_email",
+      "data_type": "string",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 1.0,
+      "unique_count": 5000,
+      "cardinality_level": "high",
+      "top_categories": [
+        {
+          "value": "user0@email.com",
+          "count": 1
+        },
+        {
+          "value": "user3330@email.com",
+          "count": 1
+        },
+        {
+          "value": "user3337@email.com",
+          "count": 1
+        },
+        {
+          "value": "user3336@email.com",
+          "count": 1
+        },
+        {
+          "value": "user3335@email.com",
+          "count": 1
+        },
+        {
+          "value": "user3334@email.com",
+          "count": 1
+        },
+        {
+          "value": "user3333@email.com",
+          "count": 1
+        },
+        {
+          "value": "user3332@email.com",
+          "count": 1
+        },
+        {
+          "value": "user3331@email.com",
+          "count": 1
+        },
+        {
+          "value": "user3329@email.com",
+          "count": 1
+        }
+      ],
+      "suggested_encoding": [
+        "target_encoding",
+        "frequency_encoding"
+      ]
+    },
+    {
+      "name": "signup_date",
+      "data_type": "string",
+      "semantic_type": "datetime",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.125,
+      "unique_count": 625,
+      "suggested_transformations": [
+        "extract_year",
+        "extract_month",
+        "extract_dayofweek"
+      ]
+    },
+    {
+      "name": "churn",
+      "data_type": "int",
+      "semantic_type": "categorical",
+      "missing_ratio": 0.0,
+      "unique_ratio": 0.0004,
+      "unique_count": 2,
+      "cardinality_level": "low",
+      "top_categories": [
+        {
+          "value": "0",
+          "count": 3392
+        },
+        {
+          "value": "1",
+          "count": 1608
+        }
+      ],
+      "suggested_encoding": [
+        "one_hot_encoding"
+      ]
+    }
+  ],
+  "global_statistics": {
+    "numeric_columns": 3,
+    "categorical_columns": 11,
+    "datetime_columns": 1,
+    "text_columns": 0,
+    "total_missing_ratio": 0.0038,
+    "duplicate_rows_ratio": 0.0
+  },
+  "correlations": {
+    "method": "pearson",
+    "high_correlations": [
+      {
+        "feature_1": "tenure",
+        "feature_2": "total_charges",
+        "correlation": 0.7763
+      }
+    ],
+    "feature_target_correlations": [
+      {
+        "feature": "tenure",
+        "correlation": -0.1503
+      },
+      {
+        "feature": "total_charges",
+        "correlation": -0.131
+      },
+      {
+        "feature": "monthly_charges",
+        "correlation": 0.0158
+      },
+      {
+        "feature": "senior_citizen",
+        "correlation": 0.005
+      }
+    ]
+  },
+  "outliers": {
+    "method": "iqr",
+    "features": [
+      {
+        "feature": "total_charges",
+        "outlier_ratio": 0.0603
+      },
+      {
+        "feature": "monthly_charges",
+        "outlier_ratio": 0.0375
+      }
+    ]
+  },
+  "missing_analysis": {
+    "missing_columns": [
+      {
+        "column": "monthly_charges",
+        "missing_ratio": 0.0282,
+        "recommended_strategy": "mean_imputation"
+      },
+      {
+        "column": "total_charges",
+        "missing_ratio": 0.0212,
+        "recommended_strategy": "median_imputation"
+      },
+      {
+        "column": "tenure",
+        "missing_ratio": 0.0112,
+        "recommended_strategy": "mean_imputation"
+      }
+    ],
+    "co_missing_patterns": []
+  },
+  "data_quality_flags": [
+    "high_cardinality_feature_detected",
+    "high_cardinality_customer_id",
+    "high_cardinality_customer_email",
+    "high_cardinality_signup_date",
+    "skewed_distribution"
+  ],
+  "leakage_risk": {
+    "risk_score": 0.3,
+    "suspected_features": [
+      {
+        "feature": "customer_id",
+        "reason": "Detected as identifier column (high unique ratio, ID keyword in name)"
+      }
+    ]
+  },
+  "pii_detection": {
+    "detected_columns": [
+      {
+        "column": "customer_email",
+        "type": "email"
+      }
+    ]
+  },
+  "temporal_analysis": {
+    "time_column_detected": true,
+    "time_column": "signup_date",
+    "seasonality_detected": "False",
+    "recommended_split": "time_series_split"
+  },
+  "eda_visual_candidates": [
+    {
+      "chart_type": "histogram",
+      "column": "tenure",
+      "reason": "distribution_skewed"
+    },
+    {
+      "chart_type": "histogram",
+      "column": "monthly_charges",
+      "reason": "distribution_skewed"
+    },
+    {
+      "chart_type": "histogram",
+      "column": "total_charges",
+      "reason": "distribution_skewed"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "contract_type",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "internet_service",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "payment_method",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "online_security",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "tech_support",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "gender",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "senior_citizen",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "partner",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "dependents",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "customer_email",
+      "reason": "categorical_distribution"
+    },
+    {
+      "chart_type": "time_series",
+      "column": "signup_date",
+      "reason": "temporal_pattern"
+    },
+    {
+      "chart_type": "bar_chart",
+      "column": "churn",
+      "reason": "categorical_distribution"
+    }
+  ],
+  "feature_hints": [
+    {
+      "suggested_feature": "tenure_per_monthly_charges",
+      "formula": "tenure / monthly_charges",
+      "method": "ratio"
+    },
+    {
+      "suggested_feature": "tenure_per_total_charges",
+      "formula": "tenure / total_charges",
+      "method": "ratio"
+    },
+    {
+      "suggested_feature": "monthly_charges_per_total_charges",
+      "formula": "monthly_charges / total_charges",
+      "method": "ratio"
+    },
+    {
+      "suggested_feature": "signup_date_year",
+      "formula": "extract year from signup_date",
+      "method": "datetime_extract"
+    },
+    {
+      "suggested_feature": "signup_date_month",
+      "formula": "extract month from signup_date",
+      "method": "datetime_extract"
+    },
+    {
+      "suggested_feature": "signup_date_dayofweek",
+      "formula": "extract day of week from signup_date",
+      "method": "datetime_extract"
+    },
+    {
+      "suggested_feature": "total_charges_binned",
+      "formula": "quantile binning of total_charges",
+      "method": "binning"
+    },
+    {
+      "suggested_feature": "contract_type_x_internet_service",
+      "formula": "concat(contract_type, internet_service)",
+      "method": "interaction"
+    },
+    {
+      "suggested_feature": "contract_type_x_payment_method",
+      "formula": "concat(contract_type, payment_method)",
+      "method": "interaction"
+    },
+    {
+      "suggested_feature": "internet_service_x_payment_method",
+      "formula": "concat(internet_service, payment_method)",
+      "method": "interaction"
+    }
+  ],
+  "system_warnings": [
+    "high_cardinality_feature_detected"
+  ]
+}

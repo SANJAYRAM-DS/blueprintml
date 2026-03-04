@@ -1,0 +1,21 @@
+{
+  "policy_version": "1.0",
+  "passed": true,
+  "blocked": false,
+  "block_reasons": [],
+  "warnings": [],
+  "constraints": [
+    "PII_GUARD: Column 'customer_email' (email) must be excluded",
+    "ID_GUARD: Column 'customer_id' is an identifier \u2014 excluded from features",
+    "COMPLEXITY: Dataset has 5000 rows (< 50000). Deep/neural models not recommended.",
+    "COMPLEXITY: Maximum tree depth capped at 12",
+    "DEPLOYMENT: Maximum inference latency = 100ms",
+    "DEPLOYMENT: Model card is required for production deployment"
+  ],
+  "blocked_features": [
+    "customer_email",
+    "customer_id"
+  ],
+  "leakage_check_passed": true,
+  "safety_rules_passed": true
+}

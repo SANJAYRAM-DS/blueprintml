@@ -1,0 +1,33 @@
+{
+    "pipeline_logs": {
+        "fields": [
+            "pipeline_id",
+            "dataset_hash",
+            "eda_version",
+            "pipeline_version"
+        ]
+    },
+    "training_logs": {
+        "fields": [
+            "model_type",
+            "hyperparameters",
+            "training_time",
+            "metrics"
+        ]
+    },
+    "deployment_logs": {
+        "fields": [
+            "model_version",
+            "deployment_time",
+            "endpoint",
+            "latency"
+        ]
+    },
+    "monitoring_logs": {
+        "fields": [
+            "drift_events",
+            "performance_alerts",
+            "data_anomalies"
+        ]
+    }
+}
